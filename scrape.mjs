@@ -17,24 +17,31 @@ const KW = {
   '창업': /(창업|스타트업|예비창업|사업화|투자유치|액셀러레이)/,
   '기획/아이디어': /(기획|아이디어|\bPM\b|\bPO\b)/,
 };
+// 정부·공공기관 주최 공모전은 4개 분야에 안 맞아도 담는다 (이벤트·모집 글은 제외)
+const PUBLIC = '정부·공공기관';
+const CONTEST_RE = /(공모|경진|대회|챌린지|해커톤|콘테스트|올림피아드)/;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const today = new Date(); today.setHours(0, 0, 0, 0);
 const iso = (d) => (d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : null);
 
 const items = new Map(); // url -> item
-function add({ site, type, title, url, org = '', deadline = null, dateLabel = '마감', cat, extra = '', keepUncat = false }) {
+function add({ site, type, title, url, org = '', deadline = null, dateLabel = '마감', cat, extra = '', keepUncat = false, host = '' }) {
   if (!title || !url) return;
   title = title.replace(/\s+/g, ' ').trim();
   const cats = new Set([].concat(cat || []));
   if (IT_RE.test(title)) cats.add('IT/AI/데이터');
-  if (!cats.size && !keepUncat) return;
+  if (!cats.size && !keepUncat && !(host === PUBLIC && CONTEST_RE.test(title))) return;
   const prev = items.get(url);
-  if (prev) { cats.forEach((c) => prev.categories.includes(c) || prev.categories.push(c)); return; }
-  items.set(url, { site, type, title, url, org: (org || '').trim(), deadline, dateLabel, extra, categories: [...cats] });
+  if (prev) {
+    cats.forEach((c) => prev.categories.includes(c) || prev.categories.push(c));
+    if (host && !prev.host) prev.host = host;
+    return;
+  }
+  items.set(url, { site, type, title, url, org: (org || '').trim(), deadline, dateLabel, extra, categories: [...cats], ...(host ? { host } : {}) });
 }
 
 // ---------- 링커리어 ----------
-async function linkareerGrab(page, url, { type, cat, itOnly = false }) {
+async function linkareerGrab(page, url, { type, cat, itOnly = false, host = '', keepUncat = false }) {
   await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
   const res = await page.evaluate(() => {
     const d = JSON.parse(document.getElementById('__NEXT_DATA__').textContent);
@@ -53,7 +60,7 @@ async function linkareerGrab(page, url, { type, cat, itOnly = false }) {
   for (const a of res.list) {
     if (itOnly && !IT_RE.test(a.title)) continue;
     add({ site: '링커리어', type, title: a.title, url: `https://linkareer.com/activity/${a.id}`, org: a.org,
-      deadline: a.close ? iso(new Date(a.close)) : null, cat });
+      deadline: a.close ? iso(new Date(a.close)) : null, cat, host, keepUncat });
   }
   return res;
 }
@@ -71,6 +78,13 @@ async function linkareer(page) {
   // 공모전에는 IT 분야가 따로 없어서 전체 공모전 중 IT 키워드가 들어간 것을 추가
   for (let p = 1; p <= 20; p++) {
     const r = await linkareerGrab(page, `https://linkareer.com/list/contest?page=${p}`, { type: '공모전', cat: 'IT/AI/데이터', itOnly: true });
+    if (r.list.length === 0 || p * 20 >= r.total) break;
+    await sleep(500);
+  }
+  // 주최기관이 '공공기관/공기업'인 공모전 (분야와 상관없이, 공모전 목록이라 모두 담음)
+  const pub = 'https://linkareer.com/list/contest?filterBy_organizationTypes=3&filterType=ORGANIZATION&orderBy_direction=DESC&orderBy_field=CREATED_AT';
+  for (let p = 1; p <= 15; p++) {
+    const r = await linkareerGrab(page, `${pub}&page=${p}`, { type: '공모전', host: PUBLIC, keepUncat: true });
     if (r.list.length === 0 || p * 20 >= r.total) break;
     await sleep(500);
   }
@@ -102,21 +116,22 @@ async function thinkgoodList(page, pagesite, body) {
     }, { pagesite, body: { recordsPerPage: 50, currentPageNo: p, searchProcess: 'ING', searchStatus: 'Y', sidx: '', sord: '', ...body } });
     const list = r.listJsonData || [];
     out.push(...list.filter((c) => c.process !== 'END'));
-    seen += list.length; // 사이트가 페이지당 건수를 고정(10건)하므로 받은 건수로 판단
-    if (!list.length || seen >= r.totalcnt) break;
+    // 사이트가 페이지당 건수를 10건으로 고정하고, totalcnt 보다 실제 건수가 많을 때가 있어 빈 페이지까지 받는다
+    if (!list.length) break;
     await sleep(500);
   }
   return out;
 }
 
 async function thinkgood(page) {
-  // 공모전
+  // 공모전: 전체를 한 번에 받아 분야 코드로 나누고, 주최기관 구분으로 정부·공공기관을 표시
   await page.goto('https://www.thinkcontest.com/thinkgood/user/contest/index.do', { waitUntil: 'domcontentloaded', timeout: 60000 });
-  for (const [code, cat] of Object.entries({ CCFD003: '과학/공학', CCFD002: 'IT/AI/데이터', CCFD017: '창업', CCFD005: '기획/아이디어' })) {
-    for (const c of await thinkgoodList(page, 'contest', { contest_field: code })) {
-      add({ site: '씽굿', type: '공모전', title: c.program_nm, url: `https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=${c.contest_pk}`,
-        org: c.host_company, deadline: (c.finish_dt || '').slice(0, 10) || null, cat });
-    }
+  const fields = { CCFD003: '과학/공학', CCFD002: 'IT/AI/데이터', CCFD017: '창업', CCFD005: '기획/아이디어' };
+  for (const c of await thinkgoodList(page, 'contest', {})) {
+    const cats = String(c.contest_field || '').split(',').map((s) => fields[s.trim()]).filter(Boolean);
+    const host = /(중앙정부|지방자치단체|공공기관|공기업)/.test(c.host_organ_nm || '') ? PUBLIC : '';
+    add({ site: '씽굿', type: '공모전', title: c.program_nm, url: `https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=${c.contest_pk}`,
+      org: c.host_company, deadline: (c.finish_dt || '').slice(0, 10) || null, cat: cats, host });
   }
   // 교육·강연: 분야 구분이 주제별이 아니라 제목 키워드로 분류 (4개 분야에 안 맞으면 제외)
   await page.goto('https://www.thinkcontest.com/thinkgood/user/educate/index.do', { waitUntil: 'domcontentloaded', timeout: 60000 });
@@ -228,7 +243,7 @@ async function korea(page) {
       const cats = Object.entries(KW).filter(([, re]) => re.test(title)).map(([c]) => c);
       if (/(제안|정책)/.test(title) && !cats.includes('기획/아이디어')) cats.push('기획/아이디어');
       add({ site: '정책브리핑', type: '공모전', title, url: it.href, org: m ? m[1] : '',
-        deadline: end ? `${end[1]}-${end[2]}-${end[3]}` : null, cat: cats, keepUncat: true });
+        deadline: end ? `${end[1]}-${end[2]}-${end[3]}` : null, cat: cats, keepUncat: true, host: PUBLIC });
     }
     await sleep(500);
   }
