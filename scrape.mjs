@@ -1,6 +1,6 @@
 // 공모전·교육 모아보기 수집기
 // 링커리어 · 씽굿 · 요즘것들 · 이벤터스에서 4개 분야(과학/공학, IT/AI/데이터, 창업, 기획/아이디어)의
-// 공모전 · 교육 · 행사 공고를 모아 index.html(내장) / data.json 으로 저장한다.
+// 공모전 · 교육 · 행사 공고를, 정책브리핑에서 정부 부처 공모전을 모아 index.html(내장) / data.json 으로 저장한다.
 // 실행: node scrape.mjs   (Edge 또는 Chrome이 설치되어 있어야 함)
 import { chromium } from 'playwright-core';
 import fs from 'node:fs';
@@ -22,12 +22,12 @@ const today = new Date(); today.setHours(0, 0, 0, 0);
 const iso = (d) => (d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : null);
 
 const items = new Map(); // url -> item
-function add({ site, type, title, url, org = '', deadline = null, dateLabel = '마감', cat, extra = '' }) {
+function add({ site, type, title, url, org = '', deadline = null, dateLabel = '마감', cat, extra = '', keepUncat = false }) {
   if (!title || !url) return;
   title = title.replace(/\s+/g, ' ').trim();
-  const cats = new Set(cat ? [cat] : []);
+  const cats = new Set([].concat(cat || []));
   if (IT_RE.test(title)) cats.add('IT/AI/데이터');
-  if (!cats.size) return;
+  if (!cats.size && !keepUncat) return;
   const prev = items.get(url);
   if (prev) { cats.forEach((c) => prev.categories.includes(c) || prev.categories.push(c)); return; }
   items.set(url, { site, type, title, url, org: (org || '').trim(), deadline, dateLabel, extra, categories: [...cats] });
@@ -205,6 +205,35 @@ async function eventus(page) {
   }
 }
 
+// ---------- 정책브리핑 (정부 부처 공모전) ----------
+// '진행중인 이벤트' 중 공모전만 담는다. 주관 부처는 제목 앞 [ ] 안의 이름.
+// 부처 공모전은 분야가 다양해서 4개 분야에 안 맞아도 빼지 않는다.
+async function korea(page) {
+  const seen = new Set();
+  for (let p = 1; p <= 10; p++) {
+    await page.goto(`https://www.korea.kr/etc/byulBeforeList.do?pageIndex=${p}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    const list = await page.$$eval('.list_type.event li a', (as) => as.map((a) => ({
+      href: a.href,
+      title: (a.querySelector('strong') || {}).textContent || '',
+      period: (a.querySelector('.source') || {}).textContent || '',
+    })));
+    const fresh = list.filter((x) => x.href.startsWith('http') && !seen.has(x.href));
+    if (!fresh.length) break;
+    for (const it of fresh) {
+      seen.add(it.href);
+      const m = it.title.trim().match(/^\[([^\]]+)\]\s*(.+)$/);
+      const title = (m ? m[2] : it.title).trim().replace(/\s*(···|…|\.{3})$/, '');
+      if (!/(공모|경진대회|대회|챌린지|해커톤)/.test(title)) continue;
+      const end = it.period.match(/~\s*(\d{4})\.(\d{2})\.(\d{2})/);
+      const cats = Object.entries(KW).filter(([, re]) => re.test(title)).map(([c]) => c);
+      if (/(제안|정책)/.test(title) && !cats.includes('기획/아이디어')) cats.push('기획/아이디어');
+      add({ site: '정책브리핑', type: '공모전', title, url: it.href, org: m ? m[1] : '',
+        deadline: end ? `${end[1]}-${end[2]}-${end[3]}` : null, cat: cats, keepUncat: true });
+    }
+    await sleep(500);
+  }
+}
+
 // index.html 안의 데이터 블록을 교체 (파일 하나로 열리도록)
 function embed(out) {
   const htmlPath = path.join(DIR, 'index.html');
@@ -225,7 +254,7 @@ async function main() {
     .catch(() => chromium.launch({ channel: 'chrome', headless: true }));
   const ctx = await browser.newContext({ locale: 'ko-KR', viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
-  const sites = { 링커리어: linkareer, 씽굿: thinkgood, 요즘것들: allforyoung, 이벤터스: eventus };
+  const sites = { 링커리어: linkareer, 씽굿: thinkgood, 요즘것들: allforyoung, 이벤터스: eventus, 정책브리핑: korea };
   const status = {};
   for (const [name, fn] of Object.entries(sites)) {
     const before = items.size;

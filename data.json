@@ -1,12 +1,26 @@
 {
- "updatedAt": "2026-12-08T06:35:06.318Z",
+ "updatedAt": "2026-12-08T12:55:27.829Z",
  "status": {
   "링커리어": "ok",
   "씽굿": "ok",
   "요즘것들": "ok",
-  "이벤터스": "ok"
+  "이벤터스": "ok",
+  "정책브리핑": "ok"
  },
  "items": [
+  {
+   "site": "링커리어",
+   "type": "공모전",
+   "title": "2026년 디지털새싹 수기 공모전",
+   "url": "https://linkareer.com/activity/369904",
+   "org": "한국과학창의재단",
+   "deadline": "2026-12-30",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "기획/아이디어"
+   ]
+  },
   {
    "site": "링커리어",
    "type": "공모전",
@@ -1673,6 +1687,60 @@
   {
    "site": "링커리어",
    "type": "교육",
+   "title": "SM유니버스 국비교육, 버추얼 콘텐츠 플랫폼 개발과 AI 코딩 배우기",
+   "url": "https://linkareer.com/activity/369962",
+   "org": "sm유니버스",
+   "deadline": "2026-12-30",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "[전국모집/온라인] KT 클라우드 인프라 엔지니어 취업 부트캠프 국비지원",
+   "url": "https://linkareer.com/activity/369957",
+   "org": "KT클라우드",
+   "deadline": "2027-01-11",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "[국비무료/중식제공/비전공자도 OK] 스마트디바이스 SW개발 in 데이터분석 및 AI 서비스개발 부트캠프 모집중 (~12/14)",
+   "url": "https://linkareer.com/activity/369941",
+   "org": "(주)아시아경제",
+   "deadline": "2026-12-14",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "과학/공학",
+    "IT/AI/데이터",
+    "창업"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "SM유니버스 국비지원 교육, AI 코딩으로 만드는 버추얼 엔터테인먼트 취업 포트폴리오",
+   "url": "https://linkareer.com/activity/369928",
+   "org": "SM유니버스",
+   "deadline": "2026-12-30",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
    "title": "[청년취업사관학교 성북캠퍼스] AI부터 실무 프로젝트까지 한 번에! 디지털마케팅/서비스 기획 교육생 모집",
    "url": "https://linkareer.com/activity/369856",
    "org": "청년취업사관학교",
@@ -2460,7 +2528,6 @@
    "categories": [
     "과학/공학",
     "IT/AI/데이터",
-    "창업",
     "기획/아이디어"
    ]
   },
@@ -2974,10 +3041,10 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[더존비즈온] Cloud DX Academy 9기 수강생모집",
-   "url": "https://linkareer.com/activity/360624",
-   "org": "himedia",
-   "deadline": "2027-01-27",
+   "title": "서초)KT클라우드 AI데이터센터 인프라 부트캠프",
+   "url": "https://linkareer.com/activity/369954",
+   "org": "kt cloud",
+   "deadline": "2026-12-29",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
@@ -2987,10 +3054,10 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[내배카드 12월 8일 개강] AI Shift 서비스 개발자 부트캠프",
-   "url": "https://linkareer.com/activity/360439",
-   "org": "중앙정보기술인재개발원",
-   "deadline": "2026-12-14",
+   "title": "[청년취업사관학교 새싹 도봉] OCI 기반 AI 데이터센터 엔지니어 양성과정 채용 연계 교육생 모집",
+   "url": "https://linkareer.com/activity/369951",
+   "org": "청년취업사관학교 새싹 도봉",
+   "deadline": "2026-12-13",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
@@ -3000,10 +3067,38 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "재직자_AI Multi-Agent 서비스 실전프로젝트",
-   "url": "https://linkareer.com/activity/360238",
-   "org": "(주) 코드랩이앤티",
-   "deadline": "2027-01-26",
+   "title": "[국비무료/중식제공] 선착순 2명!! 고민은 취업을 늦출뿐! 디지털헬스케어, AI융합 의료 데이터분석 및 서비스 개발과정(~12/13)",
+   "url": "https://linkareer.com/activity/369944",
+   "org": "(주)아시아경제",
+   "deadline": "2026-12-13",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터",
+    "창업"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "[미래내일일경험] 실제 기업 고민을 AI로 해결하는 AI 일경험 프로젝트",
+   "url": "https://linkareer.com/activity/369926",
+   "org": "코멘토",
+   "deadline": "2026-12-20",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터",
+    "창업"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "[모집] 2027학년도 전기 일반대학원 「AI-바이오푸드테크학과」석사과정 신입생 모집 안내",
+   "url": "https://linkareer.com/activity/369921",
+   "org": "건국대학교 산학협력단(ANCHOR사업단)",
+   "deadline": "2026-12-17",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
@@ -3013,10 +3108,10 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[솔트룩스 AI취업캠프] AI 에이전트 ML 엔지니어",
-   "url": "https://linkareer.com/activity/360236",
-   "org": "(주) 코드랩이앤티",
-   "deadline": "2027-01-26",
+   "title": "[AI허브 안심존] Hands-On 데이터분석 : 미개방 데이터 체험",
+   "url": "https://linkareer.com/activity/369903",
+   "org": "AI HUB 안심존",
+   "deadline": "2026-12-18",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
@@ -3770,7 +3865,6 @@
    "extra": "",
    "categories": [
     "IT/AI/데이터",
-    "창업",
     "기획/아이디어"
    ]
   },
@@ -3798,8 +3892,7 @@
    "dateLabel": "마감",
    "extra": "",
    "categories": [
-    "IT/AI/데이터",
-    "창업"
+    "IT/AI/데이터"
    ]
   },
   {
@@ -3874,19 +3967,6 @@
    "url": "https://linkareer.com/activity/363998",
    "org": "아이티윌",
    "deadline": "2026-12-29",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "IT/AI/데이터"
-   ]
-  },
-  {
-   "site": "링커리어",
-   "type": "교육",
-   "title": "[인턴 4개월] ESTcamp AI 휴먼 10회차 모집 (97% 국비지원)",
-   "url": "https://linkareer.com/activity/363982",
-   "org": "(주)이스트소프트",
-   "deadline": "2026-12-20",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
@@ -4341,14 +4421,29 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "『기업 맞춤형 국기』AI 활용 멀티미디어 콘텐츠 제작&영상편집 실무과정",
-   "url": "https://linkareer.com/activity/364026",
-   "org": "그린컴퓨터아카데미",
-   "deadline": "2026-12-10",
+   "title": "그로스마케팅 취업교육, 광고 실습부터 데이터 분석·포트폴리오까지",
+   "url": "https://linkareer.com/activity/369963",
+   "org": "서울시 새싹",
+   "deadline": "2026-12-20",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
-    "IT/AI/데이터"
+    "IT/AI/데이터",
+    "기획/아이디어"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "그로스마케팅 국비교육, 광고 운영부터 데이터 분석까지 마케터 취업 준비하기",
+   "url": "https://linkareer.com/activity/369933",
+   "org": "IT국비지원부트캠프",
+   "deadline": "2026-12-30",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터",
+    "기획/아이디어"
    ]
   },
   {
@@ -4947,7 +5042,6 @@
    "extra": "",
    "categories": [
     "IT/AI/데이터",
-    "창업",
     "기획/아이디어"
    ]
   },
@@ -5339,28 +5433,27 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[SK 뉴스쿨] 2027년 신입생 모집",
-   "url": "https://linkareer.com/activity/358145",
-   "org": "SK행복나눔재단",
-   "deadline": "2026-12-14",
+   "title": "[제로베이스] [12/10 무료] 대기업 상향 취업/이직 오프라인 설명회",
+   "url": "https://linkareer.com/activity/369953",
+   "org": "주식회사 데이원컴퍼니",
+   "deadline": "2026-12-10",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
-    "기획/아이디어"
+    "창업"
    ]
   },
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[어도비코리아] AI 에이전트 기반 마케팅 전문가 과정 교육생 모집",
-   "url": "https://linkareer.com/activity/357895",
-   "org": "동성인재개발교육원",
-   "deadline": "2026-12-28",
+   "title": "Barron’s로 보는 월가의 시장과 기업｜미국주식 시장분석·투자루틴 실전교육 10기 모집",
+   "url": "https://linkareer.com/activity/369895",
+   "org": "패티클",
+   "deadline": "2026-12-20",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
-    "IT/AI/데이터",
-    "기획/아이디어"
+    "창업"
    ]
   },
   {
@@ -6196,15 +6289,43 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "★대학졸업(예정)자 취업연계 국비지원 교육생 모집(기구설계, 기계설계, 제품설계, 디자인, 3D프린트, 3D프린터, 3D, CAD, 캐드, 설계,대학생)",
-   "url": "https://linkareer.com/activity/364726",
-   "org": "한국폴리텍대학 광명융합기술교육원",
-   "deadline": "2027-02-14",
+   "title": "성균관대 AI 국비교육, 무료로 배우는 임베디드·온디바이스 개발 실무",
+   "url": "https://linkareer.com/activity/369964",
+   "org": "성균관대학교",
+   "deadline": "2026-12-31",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
     "과학/공학",
-    "창업"
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "성균관대x데이톤) 임베디드&AI온디바이스 개발자 취업 부트캠프",
+   "url": "https://linkareer.com/activity/369956",
+   "org": "성균관대x데이톤",
+   "deadline": "2026-12-28",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "과학/공학",
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "성균관대 AI 무료교육, 실무 프로젝트로 준비하는 임베디드·온디바이스 개발자 취업",
+   "url": "https://linkareer.com/activity/369922",
+   "org": "성균관대학교",
+   "deadline": "2026-12-29",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "과학/공학",
+    "IT/AI/데이터"
    ]
   },
   {
@@ -6349,6 +6470,19 @@
    "url": "https://linkareer.com/activity/365043",
    "org": "한국폴리텍대학 인천캠퍼스 반도체전자과",
    "deadline": "2026-12-31",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "과학/공학"
+   ]
+  },
+  {
+   "site": "링커리어",
+   "type": "교육",
+   "title": "★대학졸업(예정)자 취업연계 국비지원 교육생 모집(기구설계, 기계설계, 제품설계, 디자인, 3D프린트, 3D프린터, 3D, CAD, 캐드, 설계,대학생)",
+   "url": "https://linkareer.com/activity/364726",
+   "org": "한국폴리텍대학 광명융합기술교육원",
+   "deadline": "2027-02-14",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
@@ -6959,54 +7093,40 @@
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[27년 상반기 공채-중견급 이상 취준생] 로보틱스 메타팩토리 부트캠프(카티아,디지털트윈)",
-   "url": "https://linkareer.com/activity/304163",
-   "org": "이젠아카데미컴퓨터학원",
-   "deadline": "2026-12-23",
+   "title": "KT클라우드 온라인 교육, 비전공자도 클라우드 엔지니어 취업 준비하기",
+   "url": "https://linkareer.com/activity/369965",
+   "org": "KT클라우드",
+   "deadline": "2026-12-31",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
-    "과학/공학"
-   ]
-  },
-  {
-   "site": "링커리어",
-   "type": "교육",
-   "title": "❗선착순 10명｜NVIDIA Jetson Orin NX 로봇 개발｜피지컬 AI 로봇 취업캠프",
-   "url": "https://linkareer.com/activity/300014",
-   "org": "이젠아카데미DX교육센터",
-   "deadline": "2026-12-28",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "과학/공학",
     "IT/AI/데이터"
    ]
   },
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[취업연계] 카티아교육｜현대자동차 모빌리티·삼성·SK 반도체 장비·로봇 설계 해석 부트캠프 13기",
-   "url": "https://linkareer.com/activity/238142",
-   "org": "이젠아카데미DX교육센터",
-   "deadline": "2027-01-13",
+   "title": "KT클라우드 온라인 인프라 국비교육, KT클라우드가 직접 주관 부트캠프",
+   "url": "https://linkareer.com/activity/369952",
+   "org": "kt cloud",
+   "deadline": "2027-01-12",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
-    "과학/공학"
+    "IT/AI/데이터"
    ]
   },
   {
    "site": "링커리어",
    "type": "교육",
-   "title": "[취업연계] 반도체 장비 설계 교육｜삼성·SK하이닉스 클러스터 전공정 장비·로봇 자동화 취업캠프 10기",
-   "url": "https://linkareer.com/activity/196837",
-   "org": "이젠아카데미DX교육센터",
-   "deadline": "2027-01-13",
+   "title": "KT클라우드 국비교육, 서버 기초부터 실무까지 클라우드 엔지니어 취업 준비",
+   "url": "https://linkareer.com/activity/369934",
+   "org": "KT클라우드",
+   "deadline": "2026-12-31",
    "dateLabel": "마감",
    "extra": "",
    "categories": [
-    "과학/공학"
+    "IT/AI/데이터"
    ]
   },
   {
@@ -7790,45 +7910,6 @@
    ]
   },
   {
-   "site": "링커리어",
-   "type": "교육",
-   "title": "KT클라우드 인프라 부트캠프 [실시간 온라인]",
-   "url": "https://linkareer.com/activity/366760",
-   "org": "kt cloud",
-   "deadline": "2027-01-12",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "IT/AI/데이터"
-   ]
-  },
-  {
-   "site": "링커리어",
-   "type": "교육",
-   "title": "마케팅 데이터 분석 교육, SQL·AI 활용부터 광고 포트폴리오까지",
-   "url": "https://linkareer.com/activity/366712",
-   "org": "서울시 새싹",
-   "deadline": "2026-12-21",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "IT/AI/데이터"
-   ]
-  },
-  {
-   "site": "링커리어",
-   "type": "교육",
-   "title": "클라우드 엔지니어 부트캠프, 실시간 온라인으로 배우는 멀티클라우드 실무",
-   "url": "https://linkareer.com/activity/366708",
-   "org": "KT클라우드",
-   "deadline": "2027-01-12",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "IT/AI/데이터"
-   ]
-  },
-  {
    "site": "씽굿",
    "type": "공모전",
    "title": "Curieus Biosimulation Exercise 2027 (CUBE 2027)",
@@ -8028,6 +8109,19 @@
    "extra": "",
    "categories": [
     "창업"
+   ]
+  },
+  {
+   "site": "씽굿",
+   "type": "공모전",
+   "title": "「우리 동네 무명(無名) 공간」 명칭 아이디어 공모",
+   "url": "https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=113525",
+   "org": "가평군",
+   "deadline": "2026-12-14",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "기획/아이디어"
    ]
   },
   {
@@ -8521,6 +8615,59 @@
    "extra": "",
    "categories": [
     "기획/아이디어"
+   ]
+  },
+  {
+   "site": "씽굿",
+   "type": "교육",
+   "title": "[AI허브 안심존] Hands-On 데이터분석 : 미개방 데이터 체험",
+   "url": "https://www.thinkcontest.com/thinkgood/user/educate/view.do?contest_pk=113519",
+   "org": "한국지능정보사회진흥원",
+   "deadline": "2026-12-18",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "씽굿",
+   "type": "교육",
+   "title": "2026년 과학영재교육 페스티벌",
+   "url": "https://www.thinkcontest.com/thinkgood/user/educate/view.do?contest_pk=113518",
+   "org": "과학기술정보통신부",
+   "deadline": "2026-12-25",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "과학/공학"
+   ]
+  },
+  {
+   "site": "씽굿",
+   "type": "교육",
+   "title": "kt cloud 테크업 IT 직군 교육생 모집",
+   "url": "https://www.thinkcontest.com/thinkgood/user/educate/view.do?contest_pk=113514",
+   "org": "kt cloud",
+   "deadline": "2026-12-30",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "씽굿",
+   "type": "교육",
+   "title": "[대한상공회의소 경기도팹리스아카데미] AI 시스템반도체 설계(3기) 1월 개강 채용연계과정 모집",
+   "url": "https://www.thinkcontest.com/thinkgood/user/educate/view.do?contest_pk=113512",
+   "org": "대한상공회의소 서울기술교육센터, 대한상공회의소 경기도팹리스아카데미",
+   "deadline": "2027-01-04",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "과학/공학",
+    "IT/AI/데이터"
    ]
   },
   {
@@ -9685,6 +9832,19 @@
   {
    "site": "요즘것들",
    "type": "공모전",
+   "title": "봄날엔 [봄날엔, Ai런 맛 어때?] 공모전",
+   "url": "https://www.allforyoung.com/posts/91348",
+   "org": "봄날엔",
+   "deadline": "2026-12-31",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "기획/아이디어"
+   ]
+  },
+  {
+   "site": "요즘것들",
+   "type": "공모전",
    "title": "우리밀당지도 구매 인증 이벤트!",
    "url": "https://www.allforyoung.com/posts/91298",
    "org": "한국농수산식품유통공사",
@@ -9944,20 +10104,6 @@
   {
    "site": "요즘것들",
    "type": "공모전",
-   "title": "📢AI학과 2026『일상의 편리를 위한 AI서비스개발 공모전』",
-   "url": "https://www.allforyoung.com/posts/90602",
-   "org": "세종사이버대학교 AI학과",
-   "deadline": "2026-12-11",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "IT/AI/데이터",
-    "기획/아이디어"
-   ]
-  },
-  {
-   "site": "요즘것들",
-   "type": "공모전",
    "title": "2026 성동 AI 컨퍼런스 개최 안내",
    "url": "https://www.allforyoung.com/posts/91290",
    "org": "성동 AI·미래기술체험센터",
@@ -10070,6 +10216,19 @@
    "title": "2026 다시함께상담센터 만족도 조사 이벤트 OPEN!",
    "url": "https://www.allforyoung.com/posts/90686",
    "org": "다시함께상담센터",
+   "deadline": "2026-12-11",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "요즘것들",
+   "type": "공모전",
+   "title": "📢AI학과 2026『일상의 편리를 위한 AI서비스개발 공모전』",
+   "url": "https://www.allforyoung.com/posts/90602",
+   "org": "세종사이버대학교 AI학과",
    "deadline": "2026-12-11",
    "dateLabel": "마감",
    "extra": "",
@@ -10222,6 +10381,20 @@
    "extra": "",
    "categories": [
     "과학/공학"
+   ]
+  },
+  {
+   "site": "요즘것들",
+   "type": "교육",
+   "title": "[숭실대 창업지원단]프로그래밍 머슬캠프: 인공지능과 데이터 활용과정 참여자 모집",
+   "url": "https://www.allforyoung.com/posts/91347",
+   "org": "숭실대 창업지원단",
+   "deadline": "2026-12-21",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터",
+    "창업"
    ]
   },
   {
@@ -10518,19 +10691,6 @@
   {
    "site": "요즘것들",
    "type": "교육",
-   "title": "2026 데이터 컨퍼런스",
-   "url": "https://www.allforyoung.com/posts/91182",
-   "org": "과학기술정보통신부, 한국데이터산업진흥원",
-   "deadline": "2026-12-13",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "IT/AI/데이터"
-   ]
-  },
-  {
-   "site": "요즘것들",
-   "type": "교육",
    "title": "[언리얼 공인교육기관] 3D게임 클라이언트 개발자 양성과정 20회차 | 2026.12.29 개강",
    "url": "https://www.allforyoung.com/posts/90701",
    "org": "어소트락 평생교육원",
@@ -10794,6 +10954,19 @@
    "title": "[청년취업사관학교 새싹 도봉] OCI 기반 AI 데이터센터 엔지니어 양성과정 채용 연계 교육생 모집",
    "url": "https://www.allforyoung.com/posts/91284",
    "org": "서울경제진흥원 새싹 도봉",
+   "deadline": "2026-12-13",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "요즘것들",
+   "type": "교육",
+   "title": "2026 데이터 컨퍼런스",
+   "url": "https://www.allforyoung.com/posts/91182",
+   "org": "과학기술정보통신부, 한국데이터산업진흥원",
    "deadline": "2026-12-13",
    "dateLabel": "마감",
    "extra": "",
@@ -11759,19 +11932,6 @@
   {
    "site": "요즘것들",
    "type": "교육",
-   "title": "[자체시험센터] 전산회계1급, 전산세무2급, FAT1급 자격증 및 취업과정",
-   "url": "https://www.allforyoung.com/posts/91130",
-   "org": "그린컴퓨터아카데미부산",
-   "deadline": "2026-12-22",
-   "dateLabel": "마감",
-   "extra": "",
-   "categories": [
-    "창업"
-   ]
-  },
-  {
-   "site": "요즘것들",
-   "type": "교육",
    "title": "[새싹(SeSAC) X 코멘토] 성동7기 <전Z전능 서비스 기획 실전 과정> 모집 중!",
    "url": "https://www.allforyoung.com/posts/91098",
    "org": "서울경제진흥원/코멘토",
@@ -11920,19 +12080,6 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "국가수리과학연구소의 양자내성암호 기술설명회",
-   "url": "https://event-us.kr/leadpqc/event/140294",
-   "org": "",
-   "deadline": "2026-12-09",
-   "dateLabel": "행사일",
-   "extra": "강남구",
-   "categories": [
-    "과학/공학"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
    "title": "제 4회 Korea EDA Workshop",
    "url": "https://event-us.kr/edaworkshopkorea/event/140844",
    "org": "",
@@ -12044,6 +12191,20 @@
    "deadline": "2026-12-12",
    "dateLabel": "행사일",
    "extra": "온라인,강원 춘천시",
+   "categories": [
+    "과학/공학",
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
+   "title": "모두를 위한 AI 기본사회 정책세미나",
+   "url": "https://event-us.kr/aibasicsociety/event/141958",
+   "org": "",
+   "deadline": "2026-12-21",
+   "dateLabel": "행사일",
+   "extra": "서초구",
    "categories": [
     "과학/공학",
     "IT/AI/데이터"
@@ -12184,19 +12345,6 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "2026 사이언스올 새해 인사말 어드벤트 EVENT",
-   "url": "https://event-us.kr/0918/event/141997",
-   "org": "",
-   "deadline": "2026-12-08",
-   "dateLabel": "행사일",
-   "extra": "온라인",
-   "categories": [
-    "과학/공학"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
    "title": "먼가 작고 귀여운 (중첩)상자 3회 오전",
    "url": "https://event-us.kr/kcscience/event/141721",
    "org": "",
@@ -12297,6 +12445,20 @@
    "extra": "전북 전주시",
    "categories": [
     "과학/공학"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
+   "title": "성동 AI·미래기술체험센터_AI 컨퍼런스",
+   "url": "https://event-us.kr/4ircenter/event/142014",
+   "org": "",
+   "deadline": "2026-12-13",
+   "dateLabel": "행사일",
+   "extra": "성동구",
+   "categories": [
+    "과학/공학",
+    "IT/AI/데이터"
    ]
   },
   {
@@ -12451,19 +12613,6 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "2026 EDUT 컴퍼니빌더 Partnering Day",
-   "url": "https://event-us.kr/edut/event/141520",
-   "org": "",
-   "deadline": "2026-12-09",
-   "dateLabel": "행사일",
-   "extra": "대구 수성구",
-   "categories": [
-    "과학/공학"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
    "title": "제3차 전북 바이오 얼라이언스 혁신살롱 | AI 단백질 설계·신약개발",
    "url": "https://event-us.kr/jbtptp/event/140527",
    "org": "",
@@ -12599,6 +12748,19 @@
   {
    "site": "이벤터스",
    "type": "행사",
+   "title": "2026 공공기술 동반성장 포럼",
+   "url": "https://event-us.kr/cnttech/event/141600",
+   "org": "",
+   "deadline": "2026-12-18",
+   "dateLabel": "행사일",
+   "extra": "마포구",
+   "categories": [
+    "과학/공학"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
    "title": "[27.01.21] 2027 PPA 제도 변화와 유형별 실무 전략 세미나",
    "url": "https://event-us.kr/kecft/event/140028",
    "org": "",
@@ -12638,27 +12800,14 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "2026 공공기술 동반성장 포럼",
-   "url": "https://event-us.kr/cnttech/event/141600",
+   "title": "2026 사이언스올 새해 인사말 어드벤트 EVENT",
+   "url": "https://event-us.kr/0918/event/141997",
    "org": "",
-   "deadline": "2026-12-18",
+   "deadline": "2026-12-08",
    "dateLabel": "행사일",
-   "extra": "마포구",
+   "extra": "온라인",
    "categories": [
     "과학/공학"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
-   "title": "『AI 엔지니어를 위한 트랜스포머』 출간 기념 북토크 - AI 현업 동향부터 AI 모델 공부법까지",
-   "url": "https://event-us.kr/FKH3nHkjmPGh/event/141057",
-   "org": "",
-   "deadline": "2026-12-13",
-   "dateLabel": "행사일",
-   "extra": "서대문구",
-   "categories": [
-    "IT/AI/데이터"
    ]
   },
   {
@@ -12677,12 +12826,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "2026년 드론 AI 콘텐츠 경연대회",
-   "url": "https://event-us.kr/gipakhp/event/141325",
+   "title": "『AI 엔지니어를 위한 트랜스포머』 출간 기념 북토크 - AI 현업 동향부터 AI 모델 공부법까지",
+   "url": "https://event-us.kr/FKH3nHkjmPGh/event/141057",
    "org": "",
-   "deadline": "2026-12-11",
+   "deadline": "2026-12-13",
    "dateLabel": "행사일",
-   "extra": "고양시",
+   "extra": "서대문구",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12690,12 +12839,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "[2시간] 아이디어 하나로 나만의 웹서비스 완성, 클로드 코드로 바이브코딩 시작하기",
-   "url": "https://event-us.kr/develrocketdeu/event/141946",
+   "title": "2026년 드론 AI 콘텐츠 경연대회",
+   "url": "https://event-us.kr/gipakhp/event/141325",
    "org": "",
-   "deadline": "2026-12-10",
+   "deadline": "2026-12-11",
    "dateLabel": "행사일",
-   "extra": "온라인",
+   "extra": "고양시",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12729,6 +12878,19 @@
   {
    "site": "이벤터스",
    "type": "행사",
+   "title": "[2시간] 아이디어 하나로 나만의 웹서비스 완성, 클로드 코드로 바이브코딩 시작하기",
+   "url": "https://event-us.kr/develrocketdeu/event/141946",
+   "org": "",
+   "deadline": "2026-12-10",
+   "dateLabel": "행사일",
+   "extra": "온라인",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
    "title": "2026 공익단체 디지털전환 사례 공유회 : 연결되는 경험, 확장하는 가치 - 2026 공익단체 디지털전환 이야기",
    "url": "https://event-us.kr/npoit/event/140714",
    "org": "",
@@ -12755,12 +12917,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "[2차 모집! Workshop] 하루 완성! AI 업무 품질관리 프로세스 구축",
-   "url": "https://event-us.kr/goormkhp/event/141509",
+   "title": "[알파코 K-하이테크 플랫폼] 생성형 AI 업무자동화 실무: 클로드 활용 실전 바이브코딩(5기)",
+   "url": "https://event-us.kr/dtground/event/140953",
    "org": "",
-   "deadline": "2026-12-19",
+   "deadline": "2026-12-17",
    "dateLabel": "행사일",
-   "extra": "성남시",
+   "extra": "성동구",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12768,12 +12930,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "[알파코 K-하이테크 플랫폼] 생성형 AI 업무자동화 실무: 클로드 활용 실전 바이브코딩(5기)",
-   "url": "https://event-us.kr/dtground/event/140953",
+   "title": "[2차 모집! Workshop] 하루 완성! AI 업무 품질관리 프로세스 구축",
+   "url": "https://event-us.kr/goormkhp/event/141509",
    "org": "",
-   "deadline": "2026-12-17",
+   "deadline": "2026-12-19",
    "dateLabel": "행사일",
-   "extra": "성동구",
+   "extra": "성남시",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12794,12 +12956,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "국내 대표 제약·바이오 A사의 계약관리 시스템 도입과 업무 적용 사례",
-   "url": "https://event-us.kr/intellectualdata/event/140453",
+   "title": "AI로 혼자 게임 만들어 성공하기 :슬롯바운드 개발자가 공개하는 1인 개발의 모든 것",
+   "url": "https://event-us.kr/datanet/event/141619",
    "org": "",
-   "deadline": "2026-12-10",
+   "deadline": "2026-12-15",
    "dateLabel": "행사일",
-   "extra": "온라인",
+   "extra": "강남구",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12807,12 +12969,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "AI로 혼자 게임 만들어 성공하기 :슬롯바운드 개발자가 공개하는 1인 개발의 모든 것",
-   "url": "https://event-us.kr/datanet/event/141619",
+   "title": "국내 대표 제약·바이오 A사의 계약관리 시스템 도입과 업무 적용 사례",
+   "url": "https://event-us.kr/intellectualdata/event/140453",
    "org": "",
-   "deadline": "2026-12-15",
+   "deadline": "2026-12-10",
    "dateLabel": "행사일",
-   "extra": "강남구",
+   "extra": "온라인",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12924,12 +13086,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "2028년 대비 정보시스템감리사 합격 설명회! (무료)",
-   "url": "https://event-us.kr/inforever/event/135110",
+   "title": "바이브코딩으로 3주 만에 내 아이디어 실현하기",
+   "url": "https://event-us.kr/develrocketdeu/event/141947",
    "org": "",
-   "deadline": "2026-12-19",
+   "deadline": "2026-12-14",
    "dateLabel": "행사일",
-   "extra": "중구",
+   "extra": "온라인",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12937,12 +13099,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "바이브코딩으로 3주 만에 내 아이디어 실현하기",
-   "url": "https://event-us.kr/develrocketdeu/event/141947",
+   "title": "2028년 대비 정보시스템감리사 합격 설명회! (무료)",
+   "url": "https://event-us.kr/inforever/event/135110",
    "org": "",
-   "deadline": "2026-12-14",
+   "deadline": "2026-12-19",
    "dateLabel": "행사일",
-   "extra": "온라인",
+   "extra": "중구",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -12963,10 +13125,10 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "100만 조회수 터지는 클로드 애니메이션 만들기",
-   "url": "https://event-us.kr/popcornai/event/141579",
+   "title": "[무료 온라인 설명회] 코딩 몰라도 4주 만에 내 웹서비스 만들기 - 바이브코딩",
+   "url": "https://event-us.kr/philodao/event/142003",
    "org": "",
-   "deadline": "2026-12-10",
+   "deadline": "2026-12-16",
    "dateLabel": "행사일",
    "extra": "온라인",
    "categories": [
@@ -12976,12 +13138,25 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "파이썬 AI 공급망 보안 심포지엄 2026 전야제",
-   "url": "https://event-us.kr/pythonkorea/event/141896",
+   "title": "[무료 온라인 설명회] 코딩 몰라도 4주 만에 내 웹서비스 만들기 - 바이브코딩 (12/21 월)",
+   "url": "https://event-us.kr/philodao/event/142004",
    "org": "",
-   "deadline": "2026-12-08",
+   "deadline": "2026-12-21",
    "dateLabel": "행사일",
-   "extra": "파이썬 AI 공급망 보안 심포지엄 2026 전야제",
+   "extra": "온라인",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
+   "title": "100만 조회수 터지는 클로드 애니메이션 만들기",
+   "url": "https://event-us.kr/popcornai/event/141579",
+   "org": "",
+   "deadline": "2026-12-10",
+   "dateLabel": "행사일",
+   "extra": "온라인",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -13008,19 +13183,6 @@
    "deadline": "2026-12-09",
    "dateLabel": "행사일",
    "extra": "종로구",
-   "categories": [
-    "IT/AI/데이터"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
-   "title": "[AI허브 안심존] Hands-On 데이터분석 : 미개방 데이터 체험",
-   "url": "https://event-us.kr/aihub/event/141999",
-   "org": "",
-   "deadline": "2026-12-23",
-   "dateLabel": "행사일",
-   "extra": "성남시",
    "categories": [
     "IT/AI/데이터"
    ]
@@ -13197,6 +13359,19 @@
   {
    "site": "이벤터스",
    "type": "행사",
+   "title": "[교육 모집] 나 대신 일하는 AI 직원 만들기, 12/21·22 온라인 실습",
+   "url": "https://event-us.kr/helloax/event/142020",
+   "org": "",
+   "deadline": "2026-12-21",
+   "dateLabel": "행사일",
+   "extra": "온라인",
+   "categories": [
+    "IT/AI/데이터"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
    "title": "AI 사이버보안·SOC 스페셜리스트 양성과정 8기",
    "url": "https://event-us.kr/axcamp/event/141431",
    "org": "",
@@ -13353,19 +13528,6 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "[클로드 코드 원데이 클래스 10기] 7시간 만에 업무 자동화/대시보드/홈페이지 제작 12월 12일",
-   "url": "https://event-us.kr/aineversleep/event/140827",
-   "org": "",
-   "deadline": "2026-12-12",
-   "dateLabel": "행사일",
-   "extra": "부산 해운대구",
-   "categories": [
-    "IT/AI/데이터"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
    "title": "서울디자인런 2026 - 2027 트렌드 노트",
    "url": "https://event-us.kr/openknowl2/event/141487",
    "org": "",
@@ -13451,19 +13613,6 @@
    "deadline": "2026-12-16",
    "dateLabel": "행사일",
    "extra": "온라인,강동구",
-   "categories": [
-    "창업"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
-   "title": "직영 55개 F&B 대표의 실전 특강, 장사고수 사관학교 맛보기 (12/8 서교·1만원)",
-   "url": "https://event-us.kr/21champ/event/141701",
-   "org": "",
-   "deadline": "2026-12-08",
-   "dateLabel": "행사일",
-   "extra": "마포구",
    "categories": [
     "창업"
    ]
@@ -13615,12 +13764,12 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "2026 K-스타트업 그랜드 챌린지 COMEUP Demo Day",
-   "url": "https://event-us.kr/ksgcofficial/event/141240",
+   "title": "2026 SVC Seoul Connect 프로그램",
+   "url": "https://event-us.kr/venturepark/event/141491",
    "org": "",
-   "deadline": "2026-12-09",
+   "deadline": "2026-12-11",
    "dateLabel": "행사일",
-   "extra": "강남구",
+   "extra": "마포구",
    "categories": [
     "창업"
    ]
@@ -13641,32 +13790,6 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "2026 SVC Seoul Connect 프로그램",
-   "url": "https://event-us.kr/venturepark/event/141491",
-   "org": "",
-   "deadline": "2026-12-11",
-   "dateLabel": "행사일",
-   "extra": "마포구",
-   "categories": [
-    "창업"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
-   "title": "2026 K-Startup Grand Challenge COMEUP Demo Day",
-   "url": "https://event-us.kr/ksgcofficial/event/141881",
-   "org": "",
-   "deadline": "2026-12-09",
-   "dateLabel": "행사일",
-   "extra": "강남구",
-   "categories": [
-    "창업"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
    "title": "BOLD SEOUL 2026 : BREAK AWAY",
    "url": "https://event-us.kr/boldseoul/event/140948",
    "org": "",
@@ -13680,8 +13803,8 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "제1회 서포트 온 커넥트 CEO 연말 네트워킹",
-   "url": "https://event-us.kr/supportonconnect/event/141925",
+   "title": "PAINTERS & VENTURES ALUMNI 「모두의 밍글링」 연말 네트워킹",
+   "url": "https://event-us.kr/thepainters/event/141923",
    "org": "",
    "deadline": "2026-12-17",
    "dateLabel": "행사일",
@@ -13693,8 +13816,8 @@
   {
    "site": "이벤터스",
    "type": "행사",
-   "title": "PAINTERS & VENTURES ALUMNI 「모두의 밍글링」 연말 네트워킹",
-   "url": "https://event-us.kr/thepainters/event/141923",
+   "title": "제1회 서포트 온 커넥트 CEO 연말 네트워킹",
+   "url": "https://event-us.kr/supportonconnect/event/141925",
    "org": "",
    "deadline": "2026-12-17",
    "dateLabel": "행사일",
@@ -13784,6 +13907,20 @@
   {
    "site": "이벤터스",
    "type": "행사",
+   "title": "[무료] 2026 스타트업 연말파티 그랜드살롱 – AI 시대, 우리는 뭘 해야 할까 (12/23 선릉)",
+   "url": "https://event-us.kr/founderssalon/event/141855",
+   "org": "",
+   "deadline": "2026-12-23",
+   "dateLabel": "행사일",
+   "extra": "강남구",
+   "categories": [
+    "IT/AI/데이터",
+    "창업"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
    "title": "혼자 시작해도, 성장할 수 있는 공간｜경희 스타트업 라운지 입주팀 모집",
    "url": "https://event-us.kr/kyungheestartup/event/135046",
    "org": "",
@@ -13817,20 +13954,6 @@
    "dateLabel": "행사일",
    "extra": "서초구",
    "categories": [
-    "창업"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
-   "title": "[무료] 2026 스타트업 연말파티 그랜드살롱 – AI 시대, 우리는 뭘 해야 할까 (12/23 선릉)",
-   "url": "https://event-us.kr/founderssalon/event/141855",
-   "org": "",
-   "deadline": "2026-12-23",
-   "dateLabel": "행사일",
-   "extra": "강남구",
-   "categories": [
-    "IT/AI/데이터",
     "창업"
    ]
   },
@@ -13877,6 +14000,20 @@
   {
    "site": "이벤터스",
    "type": "행사",
+   "title": "2026년 모두의 창업 재도전 프로그램 2회차 「Startup Re– AI로 다시 만드는 창업 아이디어」",
+   "url": "https://event-us.kr/gsvash/event/142012",
+   "org": "",
+   "deadline": "2026-12-15",
+   "dateLabel": "행사일",
+   "extra": "관악구",
+   "categories": [
+    "IT/AI/데이터",
+    "창업"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
    "title": "2026 [G-Space @ TIPS] G-Demoday&G-Mentoring day 프로그램 참가신청",
    "url": "https://event-us.kr/zephyruslab1/event/123527",
    "org": "",
@@ -13896,19 +14033,6 @@
    "deadline": "2027-01-01",
    "dateLabel": "행사일",
    "extra": "온라인,안양시",
-   "categories": [
-    "창업"
-   ]
-  },
-  {
-   "site": "이벤터스",
-   "type": "행사",
-   "title": "TIPA ValueUP 프로그램 19기 데모데이",
-   "url": "https://event-us.kr/venturesquare/event/140061",
-   "org": "",
-   "deadline": "2026-12-11",
-   "dateLabel": "행사일",
-   "extra": "종로구",
    "categories": [
     "창업"
    ]
@@ -14030,6 +14154,129 @@
    "categories": [
     "창업"
    ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
+   "title": "2027 농촌창업 경진대회",
+   "url": "https://event-us.kr/thecompanyc/event/140836",
+   "org": "",
+   "deadline": "2026-12-11",
+   "dateLabel": "행사일",
+   "extra": "•온라인",
+   "categories": [
+    "창업"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
+   "title": "[모집] 2026 호서대학교 충남 신성장동력산업 혁신스타트업 러닝랩 참여기업 모집 (~12/20)",
+   "url": "https://event-us.kr/scgjob/event/142022",
+   "org": "",
+   "deadline": "2026-12-28",
+   "dateLabel": "행사일",
+   "extra": "충남 아산시",
+   "categories": [
+    "창업"
+   ]
+  },
+  {
+   "site": "이벤터스",
+   "type": "행사",
+   "title": "한동 알럼나이 파운더스- 한동대 출신 창업가를 찾습니다!",
+   "url": "https://event-us.kr/puholdings/event/133378",
+   "org": "",
+   "deadline": "2027-08-21",
+   "dateLabel": "행사일",
+   "extra": "온라인",
+   "categories": [
+    "창업"
+   ]
+  },
+  {
+   "site": "정책브리핑",
+   "type": "공모전",
+   "title": "2027 농촌창업 경진대회",
+   "url": "https://xn--289a74g35ad77bgsep7dntbbx5b.com/",
+   "org": "농림축산식품부",
+   "deadline": "2026-12-10",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "창업"
+   ]
+  },
+  {
+   "site": "정책브리핑",
+   "type": "공모전",
+   "title": "2026 국가시범도시AI 아이디어·기술 공모전",
+   "url": "https://smartcity-ai.kr/",
+   "org": "국토교통부",
+   "deadline": "2026-12-14",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "IT/AI/데이터",
+    "기획/아이디어"
+   ]
+  },
+  {
+   "site": "정책브리핑",
+   "type": "공모전",
+   "title": "2026 건전한 낚시문화 콘텐츠 공모전",
+   "url": "https://www.instagram.com/p/DgJSLRKjwet/",
+   "org": "해양수산부",
+   "deadline": "2026-12-14",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": []
+  },
+  {
+   "site": "정책브리핑",
+   "type": "공모전",
+   "title": "2027 국가유산 재난안전 공모전",
+   "url": "https://www.xn--o39a5rglg9hq5qvyiili2xdbobhzaca.com/summary",
+   "org": "국가유산청",
+   "deadline": "2026-12-28",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": []
+  },
+  {
+   "site": "정책브리핑",
+   "type": "공모전",
+   "title": "복권기금 아이디어 공모전",
+   "url": "http://www.bokgwon.go.kr/civil/contestInfo.jsp",
+   "org": "기획예산처 복권위원회",
+   "deadline": "2026-12-31",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": [
+    "기획/아이디어"
+   ]
+  },
+  {
+   "site": "정책브리핑",
+   "type": "공모전",
+   "title": "농어촌 기본소득 연계 사회연대경제 활성화 공모전 지방정부 우수모델을 찾습니다.",
+   "url": "https://www.mafra.go.kr/home/5109/subview.do?enc=Zm5jdDF8QEB8JTJGYmJzJTJGaG9tZSUyRjc5MiUyRjU3OTMwMCUyRmFydGNsVmlldy5kbyUzRg%3D%3D",
+   "org": "농림축산식품부",
+   "deadline": "2026-12-31",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": []
+  },
+  {
+   "site": "정책브리핑",
+   "type": "공모전",
+   "title": "2027 고용패널조사 학술대회 논문 공모",
+   "url": "https://www.keis.or.kr/keis/ko/bbs/220/detail.do?pstSn=64832&pageIndex=1&pageItm=10&searchOrderSort=0&searchGbn=0",
+   "org": "고용노동부",
+   "deadline": "2027-01-29",
+   "dateLabel": "마감",
+   "extra": "",
+   "categories": []
   }
  ]
 }
