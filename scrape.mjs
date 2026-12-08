@@ -1,0 +1,259 @@
+// 공모전·교육 모아보기 수집기
+// 링커리어 · 씽굿 · 요즘것들 · 이벤터스에서 4개 분야(과학/공학, IT/AI/데이터, 창업, 기획/아이디어)의
+// 공모전 · 교육 · 행사 공고를 모아 index.html(내장) / data.json 으로 저장한다.
+// 실행: node scrape.mjs   (Edge 또는 Chrome이 설치되어 있어야 함)
+import { chromium } from 'playwright-core';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const DIR = path.dirname(fileURLToPath(import.meta.url));
+const CATS = ['과학/공학', 'IT/AI/데이터', '창업', '기획/아이디어'];
+const IT_RE = /(\bAI\b|\bIT\b|\bSW\b|\bICT\b|GPT|LLM|인공지능|데이터|소프트웨어|해커톤|[Hh]ackathon|코딩|프로그래밍|개발자|앱 ?개발|메타버스|블록체인|정보보호|사이버보안|클라우드|알고리즘|프론트엔드|백엔드)/;
+// 분야 구분이 없는 목록(씽굿 교육)을 제목으로 분류할 때 쓰는 키워드
+const KW = {
+  '과학/공학': /(과학|공학|반도체|임베디드|IoT|로봇|바이오|화학|물리|에너지|기계|전자|우주|항공|플랜트|제조)/,
+  'IT/AI/데이터': IT_RE,
+  '창업': /(창업|스타트업|예비창업|사업화|투자유치|액셀러레이)/,
+  '기획/아이디어': /(기획|아이디어|\bPM\b|\bPO\b)/,
+};
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const today = new Date(); today.setHours(0, 0, 0, 0);
+const iso = (d) => (d ? `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}` : null);
+
+const items = new Map(); // url -> item
+function add({ site, type, title, url, org = '', deadline = null, dateLabel = '마감', cat, extra = '' }) {
+  if (!title || !url) return;
+  title = title.replace(/\s+/g, ' ').trim();
+  const cats = new Set(cat ? [cat] : []);
+  if (IT_RE.test(title)) cats.add('IT/AI/데이터');
+  if (!cats.size) return;
+  const prev = items.get(url);
+  if (prev) { cats.forEach((c) => prev.categories.includes(c) || prev.categories.push(c)); return; }
+  items.set(url, { site, type, title, url, org: (org || '').trim(), deadline, dateLabel, extra, categories: [...cats] });
+}
+
+// ---------- 링커리어 ----------
+async function linkareerGrab(page, url, { type, cat, itOnly = false }) {
+  await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  const res = await page.evaluate(() => {
+    const d = JSON.parse(document.getElementById('__NEXT_DATA__').textContent);
+    const st = d.props.pageProps.__APOLLO_STATE__ || {};
+    const rq = st.ROOT_QUERY || {};
+    const keys = Object.keys(rq).filter((k) => k.startsWith('activities(') && rq[k] && rq[k].nodes);
+    const key = keys.find((k) => k.includes('"pagination"')) || keys[0];
+    const conn = key ? rq[key] : null;
+    if (!conn) return { total: 0, list: [] };
+    return {
+      total: conn.totalCount,
+      list: conn.nodes.map((n) => st[n.__ref]).filter(Boolean)
+        .map((a) => ({ id: a.id, title: a.title, org: a.organizationName, close: a.recruitCloseAt })),
+    };
+  });
+  for (const a of res.list) {
+    if (itOnly && !IT_RE.test(a.title)) continue;
+    add({ site: '링커리어', type, title: a.title, url: `https://linkareer.com/activity/${a.id}`, org: a.org,
+      deadline: a.close ? iso(new Date(a.close)) : null, cat });
+  }
+  return res;
+}
+
+async function linkareer(page) {
+  // 공모전
+  const base = 'https://linkareer.com/list/contest?filterType=CATEGORY&orderBy_direction=DESC&orderBy_field=CREATED_AT';
+  for (const [id, cat] of Object.entries({ 35: '과학/공학', 28: '기획/아이디어', 41: '창업' })) {
+    for (let p = 1; p <= 15; p++) {
+      const r = await linkareerGrab(page, `${base}&filterBy_categoryIDs=${id}&page=${p}`, { type: '공모전', cat });
+      if (r.list.length === 0 || p * 20 >= r.total) break;
+      await sleep(500);
+    }
+  }
+  // 공모전에는 IT 분야가 따로 없어서 전체 공모전 중 IT 키워드가 들어간 것을 추가
+  for (let p = 1; p <= 20; p++) {
+    const r = await linkareerGrab(page, `https://linkareer.com/list/contest?page=${p}`, { type: '공모전', cat: 'IT/AI/데이터', itOnly: true });
+    if (r.list.length === 0 || p * 20 >= r.total) break;
+    await sleep(500);
+  }
+  // 교육 (분야별 최신 100건까지)
+  const edu = {
+    559: 'IT/AI/데이터', 562: 'IT/AI/데이터', 566: 'IT/AI/데이터', 620: 'IT/AI/데이터',
+    615: '과학/공학', 580: '창업', 579: '기획/아이디어',
+  };
+  for (const [id, cat] of Object.entries(edu)) {
+    for (let p = 1; p <= 5; p++) {
+      const r = await linkareerGrab(page, `https://linkareer.com/list/education?categoryIds=${id}&page=${p}`, { type: '교육', cat });
+      if (r.list.length === 0 || p * 20 >= r.total) break;
+      await sleep(500);
+    }
+  }
+}
+
+// ---------- 씽굿 ----------
+async function thinkgoodList(page, pagesite, body) {
+  const out = [];
+  let seen = 0;
+  for (let p = 1; p <= 30; p++) {
+    const r = await page.evaluate(async ({ pagesite, body }) => {
+      const res = await fetch(`/thinkgood/user/${pagesite}/subList.do`, {
+        method: 'POST', headers: { 'Content-Type': 'application/json; charset=utf-8' },
+        body: JSON.stringify(body),
+      });
+      return res.json();
+    }, { pagesite, body: { recordsPerPage: 50, currentPageNo: p, searchProcess: 'ING', searchStatus: 'Y', sidx: '', sord: '', ...body } });
+    const list = r.listJsonData || [];
+    out.push(...list.filter((c) => c.process !== 'END'));
+    seen += list.length; // 사이트가 페이지당 건수를 고정(10건)하므로 받은 건수로 판단
+    if (!list.length || seen >= r.totalcnt) break;
+    await sleep(500);
+  }
+  return out;
+}
+
+async function thinkgood(page) {
+  // 공모전
+  await page.goto('https://www.thinkcontest.com/thinkgood/user/contest/index.do', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  for (const [code, cat] of Object.entries({ CCFD003: '과학/공학', CCFD002: 'IT/AI/데이터', CCFD017: '창업', CCFD005: '기획/아이디어' })) {
+    for (const c of await thinkgoodList(page, 'contest', { contest_field: code })) {
+      add({ site: '씽굿', type: '공모전', title: c.program_nm, url: `https://www.thinkcontest.com/thinkgood/user/contest/view.do?contest_pk=${c.contest_pk}`,
+        org: c.host_company, deadline: (c.finish_dt || '').slice(0, 10) || null, cat });
+    }
+  }
+  // 교육·강연: 분야 구분이 주제별이 아니라 제목 키워드로 분류 (4개 분야에 안 맞으면 제외)
+  await page.goto('https://www.thinkcontest.com/thinkgood/user/educate/index.do', { waitUntil: 'domcontentloaded', timeout: 60000 });
+  for (const c of await thinkgoodList(page, 'educate', {})) {
+    const url = `https://www.thinkcontest.com/thinkgood/user/educate/view.do?contest_pk=${c.contest_pk}`;
+    for (const [cat, re] of Object.entries(KW)) {
+      if (re.test(c.program_nm || '')) {
+        add({ site: '씽굿', type: '교육', title: c.program_nm, url, org: c.host_company, deadline: (c.finish_dt || '').slice(0, 10) || null, cat });
+      }
+    }
+  }
+}
+
+// ---------- 요즘것들 ----------
+async function allforyoungTag(page, board, tag, type, cat) {
+  await page.goto(`https://www.allforyoung.com/posts/${board}?tags=${tag}`, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  await page.waitForSelector('main li a[href^="/posts/"]', { timeout: 30000 }).catch(() => {});
+  let prev = 0;
+  for (let i = 0; i < 15; i++) { // 무한 스크롤이면 더 불러오기
+    const n = await page.$$eval('main li a[href^="/posts/"]', (a) => a.length);
+    if (n === prev) break;
+    prev = n;
+    await page.mouse.wheel(0, 20000);
+    await sleep(1500);
+  }
+  const list = await page.$$eval('main li a[href^="/posts/"]', (as) => as.map((a) => {
+    const lines = a.innerText.split('\n').map((s) => s.trim()).filter(Boolean);
+    const h = a.querySelector('h1,h2,h3,h4,h5');
+    const title = h ? h.textContent.trim() : '';
+    const ti = lines.indexOf(title);
+    return { href: a.getAttribute('href'), title, lines, org: ti >= 0 ? (lines[ti + 1] || '') : '' };
+  }));
+  for (const it of list) {
+    if (it.lines.includes('AD')) continue; // 광고 카드 제외
+    const dline = it.lines.find((l) => /D-\d+|오늘 마감|상시/.test(l)) || '';
+    let deadline = null;
+    const m = dline.match(/D-(\d+)/);
+    if (m) { const d = new Date(today); d.setDate(d.getDate() + Number(m[1])); deadline = iso(d); }
+    else if (/오늘 마감/.test(dline)) deadline = iso(today);
+    add({ site: '요즘것들', type, title: it.title, url: `https://www.allforyoung.com${it.href}`, org: it.org, deadline,
+      extra: /상시/.test(dline) ? '상시' : '', cat });
+  }
+}
+
+async function allforyoung(page) {
+  for (const [tag, cat] of Object.entries({ 34: '과학/공학', 28: 'IT/AI/데이터', 29: '창업', 19: '기획/아이디어' })) {
+    await allforyoungTag(page, 'contest', tag, '공모전', cat);
+  }
+  const edu = { 11: '과학/공학', 2: 'IT/AI/데이터', 4: 'IT/AI/데이터', 5: 'IT/AI/데이터', 25: 'IT/AI/데이터', 3: 'IT/AI/데이터', 36: '창업', 37: '기획/아이디어' };
+  for (const [tag, cat] of Object.entries(edu)) {
+    await allforyoungTag(page, 'education', tag, '교육', cat);
+  }
+}
+
+// ---------- 이벤터스 (행사·세미나) ----------
+async function eventus(page) {
+  const map = { '과학기술': '과학/공학', 'IT/프로그래밍': 'IT/AI/데이터', '창업': '창업' };
+  for (const [ec, cat] of Object.entries(map)) {
+    for (let p = 1; p <= 5; p++) {
+      const url = `https://event-us.kr/search?category=${encodeURIComponent(ec)}&order=score&date=${encodeURIComponent('모든날')}&page=${p}`;
+      await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+      await page.waitForSelector('main a.line-clamp-2[href*="/event/"]', { timeout: 20000 }).catch(() => {});
+      const list = await page.$$eval('main a.line-clamp-2[href*="/event/"]', (as) => as.map((a) => {
+        let c = a;
+        for (let i = 0; i < 4; i++) { c = c.parentElement; if (c.querySelector('img')) break; }
+        const lines = c.innerText.split('\n').map((s) => s.trim()).filter(Boolean);
+        return { href: a.href.split('?')[0], title: a.textContent.trim(), lines };
+      }));
+      if (!list.length) break;
+      for (const it of list) {
+        if (it.lines.includes('AD')) continue; // 광고 카드 제외
+        const dl = it.lines.find((l) => /^\d{1,2}월\s*\d{1,2}일/.test(l)) || '';
+        const m = dl.match(/(\d{1,2})월\s*(\d{1,2})일/);
+        let deadline = null;
+        if (m) {
+          const d = new Date(today.getFullYear(), Number(m[1]) - 1, Number(m[2]));
+          if (d < today && today - d > 60 * 864e5) d.setFullYear(d.getFullYear() + 1);
+          deadline = iso(d);
+        }
+        const loc = it.lines[it.lines.indexOf(dl) + 1] || '';
+        // 이벤터스는 마감일 대신 행사일이 표시됨
+        add({ site: '이벤터스', type: '행사', title: it.title, url: it.href, org: '', deadline, dateLabel: '행사일', extra: loc, cat });
+      }
+      await sleep(500);
+    }
+  }
+}
+
+// index.html 안의 데이터 블록을 교체 (파일 하나로 열리도록)
+function embed(out) {
+  const htmlPath = path.join(DIR, 'index.html');
+  const json = JSON.stringify(out).replace(/</g, '\\u003c');
+  const html = fs.readFileSync(htmlPath, 'utf8')
+    .replace(/<script id="contest-data">[\s\S]*?<\/script>/, () => `<script id="contest-data">window.CONTEST_DATA = ${json};</script>`);
+  fs.writeFileSync(htmlPath, html);
+}
+
+async function main() {
+  // node scrape.mjs --embed : 새로 수집하지 않고 data.json 만 index.html 에 다시 넣기
+  if (process.argv.includes('--embed')) {
+    embed(JSON.parse(fs.readFileSync(path.join(DIR, 'data.json'), 'utf8')));
+    console.log('data.json → index.html 반영');
+    return;
+  }
+  const browser = await chromium.launch({ channel: 'msedge', headless: true })
+    .catch(() => chromium.launch({ channel: 'chrome', headless: true }));
+  const ctx = await browser.newContext({ locale: 'ko-KR', viewport: { width: 1280, height: 900 } });
+  const page = await ctx.newPage();
+  const sites = { 링커리어: linkareer, 씽굿: thinkgood, 요즘것들: allforyoung, 이벤터스: eventus };
+  const status = {};
+  for (const [name, fn] of Object.entries(sites)) {
+    const before = items.size;
+    try { await fn(page); status[name] = 'ok'; }
+    catch (e) { status[name] = `error: ${e.message.split('\n')[0]}`; }
+    console.log(`${name}: +${items.size - before} (${status[name]})`);
+  }
+  await browser.close();
+
+  // 받지 못한 사이트는 지난번 목록을 그대로 둔다 (한 사이트가 잠깐 안 돼도 목록에서 사라지지 않게)
+  let prev = null;
+  try { prev = JSON.parse(fs.readFileSync(path.join(DIR, 'data.json'), 'utf8')); } catch {}
+  for (const name of Object.keys(sites)) {
+    if (status[name] === 'ok' && [...items.values()].some((x) => x.site === name)) continue;
+    const old = ((prev && prev.items) || []).filter((x) => x.site === name && !items.has(x.url));
+    old.forEach((x) => items.set(x.url, x));
+    if (old.length) { status[name] = `${status[name]} — 지난 목록 ${old.length}건 유지`; console.log(`${name}: 지난 목록 ${old.length}건 유지`); }
+  }
+  if (!items.size) throw new Error('목록을 하나도 받지 못했습니다');
+
+  const list = [...items.values()]
+    .filter((x) => !x.deadline || x.deadline >= iso(today))
+    .map((x) => ({ ...x, categories: CATS.filter((c) => x.categories.includes(c)) }));
+  const out = { updatedAt: new Date().toISOString(), status, items: list };
+  fs.writeFileSync(path.join(DIR, 'data.json'), JSON.stringify(out, null, 1));
+  embed(out);
+  const byType = list.reduce((m, x) => ((m[x.type] = (m[x.type] || 0) + 1), m), {});
+  console.log(`총 ${list.length}건 저장 → index.html`, byType);
+}
+
+main().catch((e) => { console.error('목록 받기 실패:', e.message.split('\n')[0]); process.exit(1); });

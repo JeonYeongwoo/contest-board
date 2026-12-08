@@ -1,0 +1,5 @@
+node_modules/
+# 내가 올린 예시 자소서 (개인 문서)
+fewshot/
+# 이 PC의 Codex 요금제에서 안 되는 모델 목록
+codex-unavailable-models.json
