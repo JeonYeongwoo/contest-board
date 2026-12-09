@@ -368,7 +368,13 @@ const server = http.createServer(async (req, res) => {
   send(res, 404, { error: 'not found' });
 });
 
-function openBrowser(u) { spawn('cmd', ['/c', 'start', '', u], { detached: true, stdio: 'ignore', windowsHide: true }).unref(); }
+// cmd 를 PATH 에서 찾지 않고 ComSpec(C:\Windows\System32\cmd.exe)으로 연다. 못 열어도 서버는 계속 돈다.
+function openBrowser(u) {
+  const cmd = process.env.ComSpec || path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
+  const child = spawn(cmd, ['/c', 'start', '', u], { detached: true, stdio: 'ignore', windowsHide: true });
+  child.on('error', () => console.log(`브라우저를 열지 못했습니다. 주소창에 직접 입력하세요: ${u}`));
+  child.unref();
+}
 const URL_ = `http://127.0.0.1:${PORT}/`;
 
 // 이미 켜진 서버에 요청 (fetch 뒤 바로 끝내면 Windows에서 Node가 비정상 종료해서 http 모듈 사용)
