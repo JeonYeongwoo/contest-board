@@ -291,7 +291,7 @@ function installDeps() {
     const cli = npmCli();
     if (!cli) { console.log('[설치] npm 을 찾지 못했습니다. https://nodejs.org 에서 Node.js 를 다시 설치해 주세요.'); return resolve(false); }
     console.log('[설치] 처음 실행이라 필요한 파일을 받는 중… (인터넷 연결 필요, 1분 안쪽)');
-    const child = spawn(process.execPath, [cli, 'install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: DIR, stdio: 'inherit', windowsHide: true });
+    const child = spawn(process.execPath, [cli, 'install', '--no-audit', '--no-fund', '--loglevel=error', '--update-notifier=false'], { cwd: DIR, stdio: 'inherit', windowsHide: true });
     child.on('error', () => resolve(false));
     child.on('close', (code) => {
       const ok = code === 0 && depsReady();
