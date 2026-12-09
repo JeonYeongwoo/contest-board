@@ -8,8 +8,13 @@ import os from 'node:os';
 import path from 'node:path';
 import crypto from 'node:crypto';
 import readline from 'node:readline';
-import { spawn, execSync } from 'node:child_process';
+import { spawn, execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+
+if (Number(process.versions.node.split('.')[0]) < 18) {
+  console.error(`Node.js ${process.versions.node} 은(는) 너무 오래된 버전입니다. https://nodejs.org 에서 LTS 버전을 설치한 뒤 다시 실행해 주세요.`);
+  process.exit(1);
+}
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const PORT = 5178;
@@ -21,14 +26,30 @@ const MAX_JOBS = 2;
 const JOB_TIMEOUT_MS = 20 * 60 * 1000;
 let running = 0;
 
-// ---------- Codex 찾기 ----------
-function findCodex() {
-  const candidates = [];
-  if (process.env.APPDATA) candidates.push(path.join(process.env.APPDATA, 'npm', 'node_modules', '@openai', 'codex', 'bin', 'codex.js'));
-  try { candidates.push(path.join(execSync('npm root -g', { encoding: 'utf8' }).trim(), '@openai', 'codex', 'bin', 'codex.js')); } catch {}
-  return candidates.find((p) => fs.existsSync(p)) || null;
+// ---------- npm (PATH 와 상관없이 지금 실행 중인 Node 옆의 npm 을 쓴다) ----------
+function npmCli() {
+  const base = path.dirname(process.execPath);
+  return [path.join(base, 'node_modules', 'npm', 'bin', 'npm-cli.js'), path.join(base, '..', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js')]
+    .find((p) => fs.existsSync(p)) || null;
 }
-const CODEX_JS = findCodex();
+
+// ---------- Codex 찾기: npm 으로 설치한 codex.js, 없으면 PATH 의 codex 실행 파일 ----------
+function findCodex() {
+  const js = [];
+  if (process.env.APPDATA) js.push(path.join(process.env.APPDATA, 'npm', 'node_modules', '@openai', 'codex', 'bin', 'codex.js'));
+  const cli = npmCli();
+  if (cli) {
+    try { js.push(path.join(execFileSync(process.execPath, [cli, 'root', '-g'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], windowsHide: true }).trim(), '@openai', 'codex', 'bin', 'codex.js')); } catch {}
+  }
+  const found = js.find((p) => fs.existsSync(p));
+  if (found) return { cmd: process.execPath, pre: [found] };
+  const names = process.platform === 'win32' ? ['codex.exe'] : ['codex'];
+  for (const dir of (process.env.PATH || '').split(path.delimiter).map((d) => d.replace(/^"|"$/g, '')).filter(Boolean)) {
+    for (const n of names) { const p = path.join(dir, n); if (fs.existsSync(p)) return { cmd: p, pre: [] }; }
+  }
+  return null;
+}
+const CODEX = findCodex();
 
 // ---------- 모델 목록 (Codex 캐시에서 읽고, 구독에서 막힌 모델은 제외) ----------
 const readJson = (p, fallback) => { try { return JSON.parse(fs.readFileSync(p, 'utf8')); } catch { return fallback; } };
@@ -50,6 +71,10 @@ function models() {
       defaultEffort: m.default_reasoning_level || '',
     }));
 }
+// Codex 를 이 PC에서 한 번도 안 돌려 모델 목록(models_cache.json)이 아직 없으면 Codex 기본값으로 실행한다.
+// 한 번 실행하면 Codex 가 목록을 저장하므로 다음부터는 실제 모델 목록이 보인다.
+const CODEX_DEFAULT = { slug: 'codex-default', name: 'Codex 기본값', desc: '', efforts: [{ effort: 'default', desc: '' }], defaultEffort: 'default' };
+const modelList = () => { const l = models(); return l.length ? l : [CODEX_DEFAULT]; };
 // 사용자의 Codex 설정(config.toml)에 적힌 기본 모델·생각 깊이
 function codexDefaults() {
   let text = '';
@@ -225,11 +250,12 @@ function runCodex(prompt, model, effort) {
   return new Promise((resolve) => {
     const work = fs.mkdtempSync(path.join(os.tmpdir(), 'contest-board-'));
     const out = path.join(work, 'answer.txt');
-    const args = [CODEX_JS, 'exec',
+    const pick = model === CODEX_DEFAULT.slug ? [] : ['-m', model, '-c', `model_reasoning_effort=${effort}`];
+    const args = [...CODEX.pre, 'exec',
       '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--ignore-rules',
-      '-s', 'read-only', '-m', model, '-c', `model_reasoning_effort=${effort}`,
+      '-s', 'read-only', ...pick,
       '-o', out, '--color', 'never', '-'];
-    const child = spawn(process.execPath, args, { cwd: work, windowsHide: true });
+    const child = spawn(CODEX.cmd, args, { cwd: work, windowsHide: true });
     let log = '';
     child.stdout.on('data', (d) => { log += d; if (log.length > 200000) log = log.slice(-100000); });
     child.stderr.on('data', (d) => { log += d; if (log.length > 200000) log = log.slice(-100000); });
@@ -258,9 +284,32 @@ function runCodex(prompt, model, effort) {
 // ---------- 켤 때마다 공고 목록 새로 받기 (scrape.mjs 를 뒤에서 실행) ----------
 const update = { state: 'idle' }; // idle | running | done | failed
 const dataUpdatedAt = () => (readJson(path.join(DIR, 'data.json'), {}) || {}).updatedAt || '';
+// 처음 실행하면 목록 받기에 필요한 패키지(playwright-core)를 이 폴더에 설치한다 (npm install 을 따로 안 해도 되게)
+const depsReady = () => fs.existsSync(path.join(DIR, 'node_modules', 'playwright-core', 'package.json'));
+function installDeps() {
+  return new Promise((resolve) => {
+    const cli = npmCli();
+    if (!cli) { console.log('[설치] npm 을 찾지 못했습니다. https://nodejs.org 에서 Node.js 를 다시 설치해 주세요.'); return resolve(false); }
+    console.log('[설치] 처음 실행이라 필요한 파일을 받는 중… (인터넷 연결 필요, 1분 안쪽)');
+    const child = spawn(process.execPath, [cli, 'install', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: DIR, stdio: 'inherit', windowsHide: true });
+    child.on('error', () => resolve(false));
+    child.on('close', (code) => {
+      const ok = code === 0 && depsReady();
+      console.log(ok ? '[설치] 완료' : '[설치] 실패 — 인터넷 연결을 확인하고 다시 실행해 주세요. 그동안은 지난 목록으로 볼 수 있습니다.');
+      resolve(ok);
+    });
+  });
+}
 function startUpdate() {
   if (update.state === 'running') return false;
   update.state = 'running';
+  (depsReady() ? Promise.resolve(true) : installDeps()).then((ready) => {
+    if (!ready) { update.state = 'failed'; return; }
+    runScrape();
+  });
+  return true;
+}
+function runScrape() {
   console.log('[목록] 공고 목록을 새로 받는 중… (1~3분, 그동안 지난 목록으로 볼 수 있습니다)');
   const child = spawn(process.execPath, [path.join(DIR, 'scrape.mjs')], { cwd: DIR, windowsHide: true });
   let log = ''; let ended = false;
@@ -309,9 +358,9 @@ const server = http.createServer(async (req, res) => {
     return send(res, 403, { error: 'forbidden' });
   }
   if (req.method === 'GET' && url.pathname === '/api/config') {
-    const list = models(); const user = codexDefaults();
+    const list = modelList(); const user = codexDefaults();
     const defaultModel = list.some((m) => m.slug === user.model) ? user.model : (list[0] || {}).slug || '';
-    return send(res, 200, { token: TOKEN, codex: !!CODEX_JS, models: list, defaultModel, configEffort: user.effort || '', fewshot: fewshot() });
+    return send(res, 200, { token: TOKEN, codex: !!CODEX, models: list, defaultModel, configEffort: user.effort || '', fewshot: fewshot() });
   }
   if (url.pathname === '/api/fewshot' || url.pathname === '/api/fewshot/delete') {
     if (req.method !== 'POST' || req.headers['x-token'] !== TOKEN) return send(res, 403, { error: 'forbidden' });
@@ -347,12 +396,12 @@ const server = http.createServer(async (req, res) => {
   }
   if (req.method === 'POST' && url.pathname === '/api/draft') {
     if (req.headers['x-token'] !== TOKEN) return send(res, 403, { error: 'forbidden' });
-    if (!CODEX_JS) return send(res, 500, { ok: false, code: 'no_codex', message: 'Codex CLI를 찾지 못했습니다. npm i -g @openai/codex 로 설치해 주세요.' });
+    if (!CODEX) return send(res, 500, { ok: false, code: 'no_codex', message: 'Codex CLI를 찾지 못했습니다. npm i -g @openai/codex 로 설치해 주세요.' });
     let body;
     try { body = JSON.parse(await readBody(req)); } catch { return send(res, 400, { ok: false, message: '요청을 읽지 못했습니다.' }); }
     const { prompt, model, effort } = body || {};
     if (typeof prompt !== 'string' || !prompt.trim()) return send(res, 400, { ok: false, message: '요청문이 비어 있습니다.' });
-    const m = models().find((x) => x.slug === model);
+    const m = modelList().find((x) => x.slug === model);
     if (!m) return send(res, 400, { ok: false, code: 'model_unavailable', message: '선택한 모델을 쓸 수 없습니다.' });
     if (!m.efforts.some((x) => x.effort === effort)) return send(res, 400, { ok: false, message: `${m.name} 모델은 생각 깊이 ${effort} 를 지원하지 않습니다.` });
     if (running >= MAX_JOBS) return send(res, 429, { ok: false, code: 'busy', message: '이미 초안을 작성 중입니다. 끝난 뒤 다시 눌러 주세요.' });
@@ -368,10 +417,12 @@ const server = http.createServer(async (req, res) => {
   send(res, 404, { error: 'not found' });
 });
 
-// cmd 를 PATH 에서 찾지 않고 ComSpec(C:\Windows\System32\cmd.exe)으로 연다. 못 열어도 서버는 계속 돈다.
+// 기본 브라우저로 연다. Windows 는 cmd 를 PATH 에서 찾지 않고 ComSpec(C:\Windows\System32\cmd.exe)으로. 못 열어도 서버는 계속 돈다.
 function openBrowser(u) {
-  const cmd = process.env.ComSpec || path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe');
-  const child = spawn(cmd, ['/c', 'start', '', u], { detached: true, stdio: 'ignore', windowsHide: true });
+  const [cmd, args] = process.platform === 'win32'
+    ? [process.env.ComSpec || path.join(process.env.SystemRoot || 'C:\\Windows', 'System32', 'cmd.exe'), ['/c', 'start', '', u]]
+    : [process.platform === 'darwin' ? 'open' : 'xdg-open', [u]];
+  const child = spawn(cmd, args, { detached: true, stdio: 'ignore', windowsHide: true });
   child.on('error', () => console.log(`브라우저를 열지 못했습니다. 주소창에 직접 입력하세요: ${u}`));
   child.unref();
 }
@@ -407,7 +458,7 @@ server.on('error', async (e) => {
 });
 server.listen(PORT, '127.0.0.1', () => {
   console.log('공모전·교육 모아보기 실행 중:', URL_);
-  console.log(CODEX_JS ? 'Codex 연결됨 (ChatGPT 구독 로그인 사용)' : 'Codex CLI를 찾지 못함 — 자소서 자동 작성은 꺼집니다');
+  console.log(CODEX ? 'Codex 연결됨 (ChatGPT 구독 로그인 사용)' : 'Codex CLI를 찾지 못함 — 자소서 자동 작성은 꺼집니다');
   console.log('이 창을 닫으면 페이지의 자소서 작성 기능이 멈춥니다.');
   if (!process.argv.includes('--no-update')) startUpdate();
   if (!process.argv.includes('--no-open')) openBrowser(URL_);

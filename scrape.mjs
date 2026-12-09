@@ -265,8 +265,10 @@ async function main() {
     console.log('data.json → index.html 반영');
     return;
   }
+  // 이 PC에 이미 있는 Edge 나 Chrome 을 화면 없이 쓴다 (브라우저를 따로 내려받지 않음)
   const browser = await chromium.launch({ channel: 'msedge', headless: true })
-    .catch(() => chromium.launch({ channel: 'chrome', headless: true }));
+    .catch(() => chromium.launch({ channel: 'chrome', headless: true }))
+    .catch(() => { throw new Error('Microsoft Edge 나 Google Chrome 을 찾지 못했습니다. 둘 중 하나를 설치해 주세요.'); });
   const ctx = await browser.newContext({ locale: 'ko-KR', viewport: { width: 1280, height: 900 } });
   const page = await ctx.newPage();
   const sites = { 링커리어: linkareer, 씽굿: thinkgood, 요즘것들: allforyoung, 이벤터스: eventus, 정책브리핑: korea };

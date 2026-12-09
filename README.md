@@ -6,30 +6,31 @@
 
 | 항목 | 용도 | 설치 |
 |---|---|---|
-| Windows | `.bat` 실행 | — |
-| Node.js 18 이상 | 서버·목록 받기 | https://nodejs.org |
-| Microsoft Edge 또는 Chrome | 목록 받기 (화면 없이 사이트를 읽음) | 보통 이미 있음 |
-| Codex CLI + ChatGPT 구독 로그인 | 자소서 초안·경험 자동 작성 | `npm i -g @openai/codex` 후 `codex login` |
+| Node.js 18 이상 (LTS) | 서버·목록 받기 | https://nodejs.org 에서 LTS 설치 |
+| Microsoft Edge 또는 Chrome | 목록 받기 (화면 없이 사이트를 읽음) | Windows 는 Edge 가 기본으로 있음 |
+| Codex CLI + ChatGPT 구독 로그인 (선택) | 자소서 초안·경험 자동 작성 | `npm i -g @openai/codex` 후 `codex login` |
 
 Codex가 없어도 목록 보기, 등록 체크, 경험 정리는 됩니다. 자동 작성만 꺼집니다.
 
-## 처음 한 번
+## 받기
 
-이 폴더에서 PowerShell을 열고:
-
-```powershell
-npm install
-```
+GitHub 페이지에서 **Code → Download ZIP** 을 받아 원하는 곳에 압축을 풉니다. git 을 쓰면 `git clone https://github.com/JeonYeongwoo/contest-board`.
 
 ## 실행
 
-- **실행.bat** 더블클릭 → 검은 창이 뜨고 브라우저에서 `http://127.0.0.1:5178` 이 열립니다.
-  검은 창은 쓰는 동안 켜 두세요. 닫으면 자동 작성이 멈춥니다.
+| PC | 실행 |
+|---|---|
+| Windows | **실행.bat** 더블클릭. "Windows의 PC 보호" 창이 뜨면 추가 정보 → 실행 |
+| Mac | **실행.command** 를 우클릭 → 열기 (처음 한 번만, 다음부터는 더블클릭). 안 되면 터미널에서 이 폴더로 가서 `npm start` |
+
+- 처음 실행할 때 필요한 파일을 자동으로 받습니다 (인터넷 필요, 1분 안쪽). `npm install` 을 따로 하지 않아도 됩니다.
+- Node.js 가 없으면 설치 페이지가 열립니다. 설치한 뒤 다시 실행하세요.
+- 창(검은 창·터미널)이 뜨고 브라우저에서 `http://127.0.0.1:5178` 이 열립니다. 창은 쓰는 동안 켜 두세요. 닫으면 자동 작성이 멈춥니다.
 - 켤 때마다 다섯 사이트에서 공고 목록을 **뒤에서 새로 받습니다** (1~3분). 그동안은 지난 목록이 보이고, 다 받으면 열려 있는 페이지가 새 목록으로 바뀝니다. 이미 켜져 있을 때 실행.bat 을 다시 누르면 목록만 다시 받습니다.
 - 한 사이트를 못 받으면 그 사이트는 지난 목록을 그대로 둡니다. 전부 실패하면(인터넷 끊김 등) 지난 목록을 그대로 씁니다.
 - 정책브리핑은 「진행중인 이벤트」 중 공모전만 담고, 주관 부처 이름을 함께 보여 줍니다.
 - **주최 · 정부·공공기관**: 정책브리핑 공모전, 씽굿에서 주최가 중앙정부·지자체·공공기관·공기업인 공모전, 링커리어에서 주최가 공공기관/공기업인 공모전입니다. 이 공모전들은 네 분야에 안 맞아도 넣어 두니, 분야를 고르지 않아야 모두 보입니다. 요즘것들·이벤터스는 주최 구분이 없어 여기에 들어가지 않습니다.
-- `index.html` 을 직접 열면 목록은 보이지만 새로 받기와 자동 작성은 안 됩니다. 기록도 주소마다 따로 저장되니 항상 실행.bat 으로 여세요.
+- `index.html` 을 직접 열면 목록은 보이지만 새로 받기와 자동 작성은 안 됩니다. 기록도 주소마다 따로 저장되니 항상 실행 파일로 여세요.
 
 ## 탭
 
@@ -42,7 +43,7 @@ npm install
 
 ## 자소서 설정
 
-- **모델 · 생각 깊이**: Codex가 알려 주는 모델과 값(low ~ ultra)을 그대로 보여 줍니다. 기본값은 내 Codex 설정(`~/.codex/config.toml` 의 `model`, `model_reasoning_effort`)을 따르고, 그 모델을 쓸 수 없으면 Codex 목록의 첫 모델을 씁니다.
+- **모델 · 생각 깊이**: Codex가 이 PC에 저장해 둔 모델 목록(`~/.codex/models_cache.json`)과 값을 그대로 보여 줍니다. 기본값은 내 Codex 설정(`~/.codex/config.toml` 의 `model`, `model_reasoning_effort`)을 따르고, 그 모델을 쓸 수 없으면 Codex 목록의 첫 모델을 씁니다. 목록이 아직 없으면 "Codex 기본값"으로 씁니다.
 - **예시로 참고할 내 자소서**: 예전에 쓴 자소서를 txt · md · docx 로 올리면 말투와 구성을 참고합니다. 올린 파일은 `fewshot` 폴더에 txt로 저장됩니다. hwp·pdf는 Word나 txt로 저장해서 올리세요.
 
 ## 기록과 백업
@@ -64,18 +65,20 @@ npm install
 
 | 증상 | 해결 |
 |---|---|
-| "Codex CLI를 찾지 못해…" | `npm i -g @openai/codex` 후 실행.bat 다시 실행 |
-| "Codex 로그인이 풀렸습니다" | PowerShell에서 `codex login` |
+| 창에 "[설치] 실패" | 인터넷 연결을 확인하고 다시 실행 |
+| "Codex CLI를 찾지 못해…" | `npm i -g @openai/codex` 후 다시 실행 |
+| "Codex 로그인이 풀렸습니다" | 터미널(PowerShell)에서 `codex login` |
 | "○○ 모델은 지금 ChatGPT 구독에서 쓸 수 없습니다" | 다른 모델을 고르세요. 막힌 모델은 `codex-unavailable-models.json` 에 기록되어 목록에서 빠집니다. 다시 쓰고 싶으면 그 파일에서 지우세요 |
-| "5178번 포트를 다른 프로그램이 쓰고 있습니다" | 이미 켜진 실행.bat 창을 닫거나 그 프로그램을 끄세요 |
+| "5178번 포트를 다른 프로그램이 쓰고 있습니다" | 이미 켜진 실행 창을 닫거나 그 프로그램을 끄세요 |
 | 목록 받기 실패 | Edge 또는 Chrome이 설치돼 있는지, 인터넷이 되는지 확인. 사이트 구조가 바뀌었으면 `scrape.mjs` 수정 필요 |
 
 ## 파일
 
 | 파일 | 내용 |
 |---|---|
+| `실행.bat` / `실행.command` | Windows / Mac 실행 파일 |
 | `index.html` | 페이지 (목록 데이터 포함) |
-| `server.mjs` | 로컬 서버: 페이지 제공, 켤 때 목록 새로 받기, Codex 실행, 대화 기록 읽기, 예시 파일 저장 |
-| `scrape.mjs` | 네 사이트에서 목록 받기 → `data.json`, `index.html` 갱신 (직접 돌리려면 `node scrape.mjs`) |
+| `server.mjs` | 로컬 서버: 처음 실행 때 필요한 파일 설치, 페이지 제공, 켤 때 목록 새로 받기, Codex 실행, 대화 기록 읽기, 예시 파일 저장 |
+| `scrape.mjs` | 다섯 사이트에서 목록 받기 → `data.json`, `index.html` 갱신 (직접 돌리려면 `node scrape.mjs`) |
 | `fewshot/` | 예시 자소서 (txt) |
 | `codex-unavailable-models.json` | 구독에서 막힌 모델 목록 |

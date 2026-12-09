@@ -1,1 +1,1 @@
-{"name":"contest-board","version":"1.0.0","private":true,"type":"module","scripts":{"update":"node scrape.mjs"},"dependencies":{"playwright-core":"^1.65.2"}}
+{"name":"contest-board","version":"1.0.0","private":true,"type":"module","engines":{"node":">=18"},"scripts":{"start":"node server.mjs","update":"node scrape.mjs"},"dependencies":{"playwright-core":"^1.65.2"}}
