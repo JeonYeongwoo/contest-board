@@ -290,8 +290,9 @@ async function main() {
   }
   if (!items.size) throw new Error('목록을 하나도 받지 못했습니다');
 
+  const now = new Date(); // 받는 데 몇 분 걸리므로 시작 시각이 아니라 끝난 시각 기준
   const list = [...items.values()]
-    .filter((x) => !x.deadline || x.deadline >= iso(today))
+    .filter((x) => !x.deadline || x.deadline >= iso(now))
     .map((x) => ({ ...x, categories: CATS.filter((c) => x.categories.includes(c)) }));
   const out = { updatedAt: new Date().toISOString(), status, items: list };
   fs.writeFileSync(path.join(DIR, 'data.json'), JSON.stringify(out, null, 1));
